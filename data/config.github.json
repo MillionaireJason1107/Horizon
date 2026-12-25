@@ -1,32 +1,39 @@
 {
   "ai": {
-    "provider": "deepseek",
-    "model": "deepseek-v4-flash",
-    "base_url": "https://api.deepseek.com",
-    "api_key_env": "DEEPSEEK_API_KEY",
+    "models": [
+      {
+        "provider": "gemini",
+        "model": "gemini-helium",
+        "api_key_env": "GOOGLE_API_KEY"
+      },
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "api_key_env": "GOOGLE_API_KEY"
+      }
+    ],
     "temperature": 0.3,
     "max_tokens": 8192,
-    "throttle_sec": 1,
+    "throttle_sec": 1.5,
     "languages": [
-      "zh",
-      "en"
+      "zh"
     ],
-    "analysis_concurrency": 5,
-    "enrichment_concurrency": 5
+    "analysis_concurrency": 2,
+    "enrichment_concurrency": 2
   },
   "processing": {
     "profiles_dir": "profiles",
-    "default_profile": "tech-news",
+    "default_profile": "ai-alpha",
     "profile_settings": {
-      "tech-news": {
+      "ai-alpha": {
         "threshold": 7.0,
         "topic_dedup": true
       },
-      "tech-blog": {
-        "threshold": 4.0,
-        "topic_dedup": false
+      "alpha-monetization": {
+        "threshold": 6.5,
+        "topic_dedup": true
       },
-      "finance-news": {
+      "biotech-breakthrough": {
         "threshold": 7.0,
         "topic_dedup": true
       }
@@ -38,140 +45,382 @@
         "type": "user_events",
         "username": "karpathy",
         "enabled": true,
-        "profile": "tech-news"
+        "category": "ai-kol",
+        "profile": "ai-alpha"
       },
       {
-        "type": "repo_releases",
-        "owner": "vllm-project",
-        "repo": "vllm",
+        "type": "user_events",
+        "username": "simonw",
         "enabled": true,
-        "profile": "tech-news"
-      },
-      {
-        "type": "repo_releases",
-        "owner": "sgl-project",
-        "repo": "sglang",
-        "enabled": true,
-        "profile": "tech-news"
-      },
-      {
-        "type": "repo_releases",
-        "owner": "triton-lang",
-        "repo": "triton",
-        "enabled": true,
-        "profile": "tech-news"
+        "category": "ai-kol",
+        "profile": "ai-alpha"
       }
     ],
     "hackernews": {
       "enabled": true,
-      "fetch_top_stories": 30,
-      "min_score": 150,
-      "profile": "tech-news"
+      "fetch_top_stories": 35,
+      "min_score": 120,
+      "category": "hackernews",
+      "profile": [
+        "ai-alpha",
+        "alpha-monetization",
+        "biotech-breakthrough"
+      ]
     },
     "rss": [
       {
         "name": "Simon Willison",
         "url": "https://simonwillison.net/atom/everything/",
         "enabled": true,
-        "category": "ai-tools",
-        "profile": "tech-news"
+        "category": "ai-kol",
+        "profile": "ai-alpha"
       },
       {
-        "name": "vLLM Blog",
-        "url": "https://vllm.ai/blog/rss.xml",
+        "name": "Ethan Mollick (One Useful Thing)",
+        "url": "https://www.oneusefulthing.org/feed",
         "enabled": true,
-        "category": "llm-inference",
-        "profile": "tech-blog",
+        "category": "ai-kol",
+        "profile": "ai-alpha",
         "content_extractor": "trafilatura"
       },
       {
-        "name": "Sean Goedecke",
-        "url": "https://www.seangoedecke.com/rss.xml",
+        "name": "Dwarkesh Patel",
+        "url": "https://www.dwarkesh.com/feed",
         "enabled": true,
-        "category": "software-engineering",
-        "profile": "tech-blog",
-        "content_extractor": "trafilatura"
+        "category": "ai-kol",
+        "profile": "ai-alpha"
       },
       {
-        "name": "CNBC Finance",
-        "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
+        "name": "Latent Space",
+        "url": "https://www.latent.space/feed",
         "enabled": true,
-        "category": "finance",
-        "profile": "finance-news",
-        "content_extractor": "trafilatura"
+        "category": "ai-kol",
+        "profile": "ai-alpha"
       },
       {
-        "name": "GitHub Trending - Daily",
+        "name": "Import AI (Jack Clark)",
+        "url": "https://importai.substack.com/feed",
+        "enabled": true,
+        "category": "ai-kol",
+        "profile": "ai-alpha"
+      },
+      {
+        "name": "Ahead of AI (Sebastian Raschka)",
+        "url": "https://magazine.sebastianraschka.com/feed",
+        "enabled": true,
+        "category": "ai-kol",
+        "profile": "ai-alpha"
+      },
+      {
+        "name": "Interconnects (Nathan Lambert)",
+        "url": "https://www.interconnects.ai/feed",
+        "enabled": true,
+        "category": "ai-kol",
+        "profile": "ai-alpha"
+      },
+      {
+        "name": "Ben's Bites",
+        "url": "https://www.bensbites.com/feed",
+        "enabled": true,
+        "category": "ai-kol",
+        "profile": [
+          "ai-alpha",
+          "alpha-monetization"
+        ]
+      },
+      {
+        "name": "OpenAI News",
+        "url": "https://openai.com/news/rss.xml",
+        "enabled": true,
+        "category": "ai-labs",
+        "profile": "ai-alpha"
+      },
+      {
+        "name": "Google DeepMind Blog",
+        "url": "https://deepmind.google/blog/rss.xml",
+        "enabled": true,
+        "category": "ai-labs",
+        "profile": "ai-alpha"
+      },
+      {
+        "name": "Hugging Face Blog",
+        "url": "https://huggingface.co/blog/feed.xml",
+        "enabled": true,
+        "category": "ai-labs",
+        "profile": "ai-alpha"
+      },
+      {
+        "name": "GitHub Trending Daily",
         "url": "https://mshibanami.github.io/GitHubTrendingRSS/daily/all.xml",
         "enabled": true,
         "category": "github-trending",
-        "profile": "tech-news"
+        "profile": [
+          "ai-alpha",
+          "alpha-monetization"
+        ]
       },
       {
-        "name": "Semianalysis",
+        "name": "SemiAnalysis",
         "url": "https://newsletter.semianalysis.com/feed",
         "enabled": true,
-        "category": "semiconductors",
-        "profile": "tech-news"
+        "category": "ai-hardware",
+        "profile": "ai-alpha"
       },
       {
-        "name": "LWN.net",
-        "url": "https://lwn.net/headlines/full_text?key=${LWN_KEY}",
+        "name": "MIT Technology Review",
+        "url": "https://www.technologyreview.com/feed/",
         "enabled": true,
-        "category": "linux-kernel",
-        "profile": "tech-news"
+        "category": "deep-tech",
+        "profile": [
+          "ai-alpha",
+          "biotech-breakthrough"
+        ]
+      },
+      {
+        "name": "IEEE Spectrum",
+        "url": "https://spectrum.ieee.org/feeds/feed.rss",
+        "enabled": true,
+        "category": "ai-hardware",
+        "profile": "ai-alpha"
+      },
+      {
+        "name": "TechCrunch AI",
+        "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "enabled": true,
+        "category": "ai-news",
+        "profile": [
+          "ai-alpha",
+          "alpha-monetization"
+        ]
+      },
+      {
+        "name": "TechCrunch Hardware",
+        "url": "https://techcrunch.com/category/hardware/feed/",
+        "enabled": true,
+        "category": "ai-hardware",
+        "profile": "ai-alpha"
+      },
+      {
+        "name": "Hackaday",
+        "url": "https://hackaday.com/feed/",
+        "enabled": true,
+        "category": "ai-hardware",
+        "profile": "ai-alpha"
+      },
+      {
+        "name": "STAT News",
+        "url": "https://www.statnews.com/feed/",
+        "enabled": true,
+        "category": "biotech",
+        "profile": "biotech-breakthrough"
+      },
+      {
+        "name": "Nature News",
+        "url": "https://www.nature.com/nature.rss",
+        "enabled": true,
+        "category": "biotech",
+        "profile": "biotech-breakthrough"
+      },
+      {
+        "name": "ScienceDaily Health & Medicine",
+        "url": "https://www.sciencedaily.com/rss/health_medicine.xml",
+        "enabled": true,
+        "category": "biotech",
+        "profile": "biotech-breakthrough"
+      },
+      {
+        "name": "MedicalXpress",
+        "url": "https://medicalxpress.com/rss-feed/",
+        "enabled": true,
+        "category": "biotech",
+        "profile": "biotech-breakthrough"
+      },
+      {
+        "name": "GEN Biotech",
+        "url": "https://www.genengnews.com/feed/",
+        "enabled": true,
+        "category": "biotech",
+        "profile": "biotech-breakthrough"
+      },
+      {
+        "name": "Fight Aging!",
+        "url": "https://www.fightaging.org/feed/",
+        "enabled": true,
+        "category": "longevity",
+        "profile": "biotech-breakthrough"
+      },
+      {
+        "name": "Product Hunt",
+        "url": "https://www.producthunt.com/feed",
+        "enabled": true,
+        "category": "monetization",
+        "profile": "alpha-monetization"
+      },
+      {
+        "name": "Y Combinator Blog",
+        "url": "https://www.ycombinator.com/blog/rss/",
+        "enabled": true,
+        "category": "monetization",
+        "profile": "alpha-monetization"
+      },
+      {
+        "name": "Lenny's Newsletter",
+        "url": "https://www.lennysnewsletter.com/feed",
+        "enabled": true,
+        "category": "monetization",
+        "profile": "alpha-monetization"
+      },
+      {
+        "name": "TechCrunch Startups",
+        "url": "https://techcrunch.com/category/startups/feed/",
+        "enabled": true,
+        "category": "monetization",
+        "profile": "alpha-monetization"
       }
     ],
     "reddit": {
       "enabled": true,
       "subreddits": [
         {
-          "subreddit": "MachineLearning",
-          "enabled": true,
-          "sort": "hot",
-          "time_filter": "day",
-          "fetch_limit": 10,
-          "min_score": 60,
-          "profile": "tech-news"
-        },
-        {
           "subreddit": "LocalLLaMA",
           "enabled": true,
           "sort": "hot",
           "time_filter": "day",
           "fetch_limit": 10,
+          "min_score": 80,
+          "category": "ai-oss",
+          "profile": "ai-alpha"
+        },
+        {
+          "subreddit": "MachineLearning",
+          "enabled": true,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 10,
+          "min_score": 80,
+          "category": "ai-research",
+          "profile": "ai-alpha"
+        },
+        {
+          "subreddit": "robotics",
+          "enabled": true,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 8,
+          "min_score": 50,
+          "category": "ai-hardware",
+          "profile": "ai-alpha"
+        },
+        {
+          "subreddit": "hardware",
+          "enabled": true,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 8,
+          "min_score": 80,
+          "category": "ai-hardware",
+          "profile": "ai-alpha"
+        },
+        {
+          "subreddit": "biotech",
+          "enabled": true,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 8,
+          "min_score": 40,
+          "category": "biotech",
+          "profile": "biotech-breakthrough"
+        },
+        {
+          "subreddit": "longevity",
+          "enabled": true,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 8,
+          "min_score": 40,
+          "category": "longevity",
+          "profile": "biotech-breakthrough"
+        },
+        {
+          "subreddit": "SaaS",
+          "enabled": true,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 10,
+          "min_score": 30,
+          "category": "monetization",
+          "profile": "alpha-monetization"
+        },
+        {
+          "subreddit": "SideProject",
+          "enabled": true,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 10,
+          "min_score": 40,
+          "category": "monetization",
+          "profile": "alpha-monetization"
+        },
+        {
+          "subreddit": "Entrepreneur",
+          "enabled": true,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 8,
           "min_score": 60,
-          "profile": "tech-news"
+          "category": "monetization",
+          "profile": "alpha-monetization"
         }
       ],
       "users": [],
-      "fetch_comments": 10
+      "fetch_comments": 8
     },
-    "telegram": {
+    "google_news": {
       "enabled": true,
-      "channels": [
-        {
-          "channel": "zaihuapd",
-          "enabled": true,
-          "fetch_limit": 20,
-          "profile": ["tech-news", "finance-news"]
-        }
-      ]
+      "query": "\"medical breakthrough\" OR \"clinical trial\" OR \"gene therapy\" OR \"AI drug discovery\"",
+      "language": "en",
+      "country": "US",
+      "max_results": 15,
+      "category": "biotech",
+      "profile": "biotech-breakthrough"
     }
   },
   "collection": {
     "time_window_hours": 24
   },
   "digest": {
-    "max_items": null,
+    "max_items": 21,
+    "group_by": "profile",
     "profile_order": [
-      "tech-news",
-      "tech-blog",
-      "finance-news"
+      "ai-alpha",
+      "alpha-monetization",
+      "biotech-breakthrough"
     ],
-    "category_groups": {},
+    "category_groups": {
+      "ai_hardware": {
+        "name": "海外 AI 大V与前沿硬件",
+        "limit": 9,
+        "categories": [
+          "ai-alpha"
+        ]
+      },
+      "monetization": {
+        "name": "海外认知差与变现机会",
+        "limit": 6,
+        "categories": [
+          "alpha-monetization"
+        ]
+      },
+      "biotech": {
+        "name": "劲爆医疗与生命科学突破",
+        "limit": 6,
+        "categories": [
+          "biotech-breakthrough"
+        ]
+      }
+    },
     "default_group": "other",
-    "default_group_limit": null
+    "default_group_limit": 2
   },
   "webhook": {
     "enabled": true,
